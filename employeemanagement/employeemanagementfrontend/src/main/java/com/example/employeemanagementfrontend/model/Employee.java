@@ -2,7 +2,7 @@ package com.example.employeemanagementfrontend.model;
 
 import jakarta.validation.constraints.*;
 
-public class Employee {
+public class User {
     private Integer id;
 
     @NotBlank(message = "Name is required")
@@ -10,15 +10,20 @@ public class Employee {
     @Pattern(regexp = "^[a-zA-Z\\s]*$", message = "Name must contain only letters and spaces")
     private String name;
 
-    @NotNull(message = "Salary is required")
-    @Min(value = 0, message = "Salary must be greater than or equal to 0")
-    @Max(value = 1000000, message = "Salary must be less than or equal to 1,000,000")
-    private Double salary;
-
     @NotBlank(message = "Email is required")
     @Email(message = "Please provide a valid email address")
     @Size(max = 100, message = "Email must not exceed 100 characters")
     private String email;
+
+    @NotBlank(message = "Password is required")
+    @Size(min = 6, message = "Password must be at least 6 characters")
+    private String password;
+
+    @NotBlank(message = "Role is required")
+    private String role; // "ADMIN" or "BRANCH"
+
+    private Integer branchId; // For branch users
+
     // Getters and Setters
     public Integer getId() {
         return id;
@@ -36,19 +41,35 @@ public class Employee {
         this.name = name;
     }
 
-    public Double getSalary() {
-        return salary;
-    }
-
-    public void setSalary(Double salary) {
-        this.salary = salary;
-    }
-
     public String getEmail() {
         return email;
     }
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public Integer getBranchId() {
+        return branchId;
+    }
+
+    public void setBranchId(Integer branchId) {
+        this.branchId = branchId;
     }
 }
